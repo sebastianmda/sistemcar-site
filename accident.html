@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ai avut un accident? Ce faci acum | SistemCar Leș, lângă Oradea</title>
+<meta name="description" content="Accident auto în Oradea sau Bihor? Sună-ne, cere tractare cu locația trimisă automat și vezi ce ai de făcut pas cu pas. Mașină la schimb și tractare gratuite pentru dosarele RCA.">
+<link rel="canonical" href="https://sistemcar.ro/accident">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sistemcar.ro/accident">
+<meta property="og:title" content="Ai avut un accident? | SistemCar">
+<meta property="og:description" content="Te ajutăm pas cu pas. Mașină la schimb și tractare gratuite pentru dosarele RCA.">
+<meta property="og:image" content="https://sistemcar.ro/img/og.jpg">
+<meta property="og:locale" content="ro_RO">
+<meta name="theme-color" content="#0e2a31">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff6a13'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='19' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+Pagina la care duce codul QR de pe card și sticker.
+Cine o deschide tocmai a avut un accident: e stresat, stă pe marginea drumului, ține telefonul într-o mână.
+Deci: trei butoane mari sus, nimic de citit înainte de ele, ghidul abia dedesubt.
+Aceleași culori și fonturi ca restul site-ului (petrol, ceață, portocaliul Sistemcar; Barlow).
+*/
+:root{color-scheme:light dark;
+  --petrol:#0e2a31;--petrol2:#123740;--mist:#e9f0f1;--orange:#ff6a13;--oranged:#e85a06;--wa:#1f9d55;--red:#e0442f;
+  --bg:light-dark(#f6f9f9,#0b2127);--ink:light-dark(#0e2a31,#e9f0f1);--soft:light-dark(#4f666c,#9fb5ba);
+  --line:light-dark(#d3e0e2,#1d424b);--panel:light-dark(#ffffff,#0f2c33)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Barlow",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Barlow",sans-serif;font-weight:700;line-height:1.02;text-wrap:balance;margin:0 0 .4em}
+p{margin:0 0 1em}a{color:var(--oranged)}
+svg{fill:currentColor}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(5vw,18px)}
+
+.top{background:var(--petrol);color:var(--mist);position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,transparent 0 6%,#dff6ff 6% 30%,transparent 30% 36%,#dff6ff 36% 64%,transparent 64% 70%,#dff6ff 70% 94%,transparent 94%);opacity:.55}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.logo{font:800 24px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:#fff;text-decoration:none}
+.logo small{display:block;font:500 13px/1.3 "Barlow",sans-serif;letter-spacing:0;color:#9fb5ba;margin-top:3px}
+.top-tel{color:#ffb17f;font-weight:700;text-decoration:none;white-space:nowrap}
+
+.hero{background:var(--petrol);color:var(--mist);padding:30px 0 34px}
+.hero h1{font-size:clamp(42px,11vw,64px);color:#fff;margin-bottom:.25em}
+.hero .sub{color:#d5e3e6;font-size:18px;margin-bottom:16px}
+.sos{display:flex;gap:10px;align-items:center;margin:0 0 20px;padding:11px 14px;border-radius:12px;background:rgba(224,68,47,.16);border:1px solid rgba(224,68,47,.55);color:#ffd9d3;font-weight:600;font-size:16px}
+.sos a{color:#fff;font-weight:800}
+.sos svg{flex:none;width:22px;height:22px;fill:#ff8a78}
+
+.actions{display:grid;gap:12px}
+.big{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 20px;border-radius:18px;text-decoration:none;border:2px solid transparent;font:inherit;text-align:left;cursor:pointer;width:100%}
+.big svg{flex:none;width:30px;height:30px}
+.big b{display:block;font:700 26px/1.05 "Barlow Condensed",sans-serif}
+.big small{display:block;font-size:15px;font-weight:500;opacity:.85;margin-top:2px}
+.big.call{background:var(--orange);color:#1b0d03}
+.big.tow{background:var(--wa);color:#fff}
+.big.guide{background:transparent;color:#fff;border-color:#2f5a64}
+.big:active{transform:scale(.99)}
+.big:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.tow-status:empty{display:none}
+.tow-status{margin:-4px 4px 0;font-size:15px;color:#b7cacd}
+.hours{margin:16px 0 0;font-size:15px;color:#b7cacd}
+
+.free{margin:22px 0 0;padding:16px 18px;border-radius:14px;background:var(--petrol2);border-left:5px solid var(--orange)}
+.free b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif;color:#fff;margin-bottom:4px}
+.free span{color:#cfdfe2;font-size:15.5px}
+
+.band{padding:40px 0}
+.band h2{font-size:clamp(34px,8vw,44px)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.steps>li{counter-increment:s;position:relative;padding:20px 18px 18px;border-radius:16px;background:var(--panel);box-shadow:0 14px 34px -24px rgba(14,42,49,.5)}
+.steps>li::before{content:counter(s);float:left;margin:-3px 12px 0 0;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--orange);color:#1b0d03;font:700 22px/1 "Barlow Condensed",sans-serif}
+.steps h3{font-size:24px;margin-bottom:.5em;min-height:34px;display:flex;align-items:center}
+.steps h3+*{clear:left}
+.steps p:last-child,.steps ul:last-child{margin-bottom:0}
+.steps ul{padding-left:1.1em;margin:0 0 1em}
+.steps li li{margin-bottom:4px}
+.choice{display:grid;gap:10px;margin-top:6px}
+.choice div{padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.choice h4{margin:0 0 6px;font:700 19px/1.1 "Barlow Condensed",sans-serif}
+.choice ul{margin:0}
+.muted{color:var(--soft);font-size:15px}
+
+.send{background:var(--petrol);color:var(--mist)}
+.send h2{color:#fff}
+.send p{color:#cfdfe2}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 22px;border-radius:999px;font:700 17px/1 "Barlow",sans-serif;text-decoration:none;border:2px solid transparent}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.ghost{border-color:#2f5a64;color:#fff}
+.btn-col{display:grid;gap:12px;margin-top:18px}
+
+.foot{background:#0a2026;color:#9fb5ba;font-size:14px;padding:24px 0 34px}
+.foot a{color:#cfdfe2}
+.foot p{margin:0 0 6px}
+
+@media (min-width:700px){.choice{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.big:active{transform:none}}
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="/">SISTEMCAR<small>Tinichigerie, vopsitorie, daune</small></a>
+      <a class="top-tel" href="tel:+40746089174">0746 089 174</a>
+    </div>
+  </header>
+
+  <main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Ai avut un accident?</h1>
+      <p class="sub">Te ajutăm pas cu pas, de la locul accidentului până la mașina reparată.</p>
+
+      <p class="sos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg><span>Sunt răniți? Sună întâi la <a href="tel:112">112</a>.</span></p>
+
+      <div class="actions">
+        <a class="big call" href="tel:+40746089174">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+          <span><b>Sună acum</b><small>0746 089 174</small></span>
+        </a>
+        <button class="big tow" type="button" id="tow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <span><b>Cere tractare</b><small>Pe WhatsApp, cu locația ta trimisă automat</small></span>
+        </button>
+        <p class="tow-status" id="tow-status" role="status"></p>
+        <a class="big guide" href="#ghid">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v2H4zm0 5h16v2H4zm0 5h10v2H4zm0 5h10v2H4z"/></svg>
+          <span><b>Ce fac acum?</b><small>5 pași simpli, de citit pe loc</small></span>
+        </a>
+      </div>
+
+      <p class="hours">Program: luni–vineri, 08:00–17:00. În afara programului, scrie-ne pe WhatsApp și te sunăm cât mai repede.</p>
+
+      <div class="free">
+        <b>Nu ești vinovat? Ai mașină la schimb și tractare gratuite.</b>
+        <span>Pentru dosarele de daună RCA preluate de Sistemcar. Plătește asigurarea celui vinovat, nu tu.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="ghid">
+    <div class="wrap">
+      <h2>Ce faci acum, pas cu pas</h2>
+      <ol class="steps">
+        <li>
+          <h3>Pune-te în siguranță</h3>
+          <p>Pornește avariile, pune vesta reflectorizantă și triunghiul. Dacă cineva e rănit, sună la 112 înainte de orice altceva.</p>
+        </li>
+        <li>
+          <h3>Amiabilă sau poliție?</h3>
+          <div class="choice">
+            <div>
+              <h4>Faceți constatare amiabilă dacă:</h4>
+              <ul>
+                <li>sunt implicate doar două mașini;</li>
+                <li>nu e nimeni rănit, sunt doar pagube materiale;</li>
+                <li>amândouă mașinile au RCA valabil;</li>
+                <li>amândoi sunteți de acord și semnați.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Chemi poliția dacă:</h4>
+              <ul>
+                <li>sunt răniți (sună la 112);</li>
+                <li>sunt mai mult de două mașini sau alte bunuri avariate (gard, stâlp);</li>
+                <li>celălalt șofer nu are RCA, nu vrea să semneze sau pare băut.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="muted">Fără victime, dar fără amiabilă: accidentul se declară la poliție în cel mult 24 de ore. Amiabila se poate face și pe telefon, cu aplicația gratuită „Amiabila” de la BAAR.</p>
+        </li>
+        <li>
+          <h3>Fă poze, înainte să muți mașinile</h3>
+          <ul>
+            <li>poziția mașinilor, de departe, cu drumul în cadru;</li>
+            <li>fiecare avarie, de aproape și de la <span style="white-space:nowrap">2–3 metri</span>;</li>
+            <li>numerele de înmatriculare ale ambelor mașini;</li>
+            <li>actele celuilalt șofer: polița RCA, talonul, permisul.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Completează și semnează</h3>
+          <p>Completați aceeași constatare, fiecare pe coloana lui, cu schița accidentului. Semnați amândoi și fiecare păstrează un exemplar. Nu mai modifica nimic după semnare.</p>
+        </li>
+        <li>
+          <h3>Trimite-ne pozele, restul e treaba noastră</h3>
+          <p>Ne ocupăm de avizarea la asigurător, de constatare și de reparație. Dacă nu ești vinovat, primești mașină la schimb pe toată durata reparației.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band send">
+    <div class="wrap">
+      <h2>Trimite-ne pozele</h2>
+      <p>Pozele daunei și constatarea amiabilă sau procesul-verbal. Te sunăm noi și îți spunem ce urmează.</p>
+      <div class="btn-col">
+        <a class="btn wa" id="wa-photos" href="https://wa.me/40746089174" target="_blank" rel="noopener">Trimite pozele pe WhatsApp</a>
+        <a class="btn ghost" href="/#formular-dauna">Sau completează formularul</a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><b>Sistemcar SRL</b>, Leș nr. 16A, județul Bihor, lângă Oradea · <a href="https://maps.google.com/?q=Sistemcar+SRL,+Le%C8%99,+Bihor" target="_blank" rel="noopener">Google Maps</a></p>
+      <p>Daune și service: <a href="tel:+40746089174">0746 089 174</a> · <a href="/">sistemcar.ro</a></p>
+      <p>Informațiile de mai sus sunt un ghid practic, nu consultanță juridică.</p>
+    </div>
+  </footer>
+
+<script>
+{
+  const PHONE = '40746089174';
+  // Sursa vine din codul QR (/qr/rca, /qr/service, /qr/flota) și apare în mesajul de WhatsApp,
+  // ca să știi de unde a venit clientul. Site-ul nu folosește cookie-uri sau analiză.
+  const src = (new URLSearchParams(location.search).get('src') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20);
+  const tag = src ? `\n\n(cod: QR-${src.toUpperCase()})` : '';
+  const wa = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text + tag)}`;
+
+  document.getElementById('wa-photos').href = wa('Bună ziua, am avut un accident. Vă trimit pozele daunei.');
+
+  const btn = document.getElementById('tow');
+  const status = document.getElementById('tow-status');
+  const base = 'Bună ziua, am avut un accident și am nevoie de tractare.';
+  const go = text => { location.href = wa(text); };
+
+  btn.addEventListener('click', () => {
+    if (!('geolocation' in navigator)) return go(base + '\nSunt la: (scrieți adresa sau un reper)');
+    status.textContent = 'Caut locația ta…';
+    navigator.geolocation.getCurrentPosition(
+      p => {
+        const ll = p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6);
+        status.textContent = 'Am găsit locația. Se deschide WhatsApp…';
+        go(`${base}\nLocația mea: https://maps.google.com/?q=${ll}`);
+      },
+      () => {
+        status.textContent = 'Nu am putut lua locația. Scrie adresa în mesaj.';
+        go(base + '\nSunt la: (scrieți adresa sau un reper)');
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    );
+  });
+}
+</script>
+</body>
+</html>

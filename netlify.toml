@@ -6,3 +6,31 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+# Pagina de accident (la care duc codurile QR de pe card și sticker)
+[[redirects]]
+  from = "/accident"
+  to = "/accident.html"
+  status = 200
+
+# Codurile QR duc aici. Dacă vrei altă destinație, schimbi doar regula, nu retipărești.
+# Sursa (rca / service / flota) apare în mesajul de WhatsApp al clientului.
+[[redirects]]
+  from = "/qr/rca"
+  to = "/accident?src=rca"
+  status = 302
+
+[[redirects]]
+  from = "/qr/service"
+  to = "/accident?src=service"
+  status = 302
+
+[[redirects]]
+  from = "/qr/flota"
+  to = "/accident?src=flota"
+  status = 302
+
+[[redirects]]
+  from = "/qr/*"
+  to = "/accident?src=qr"
+  status = 302
